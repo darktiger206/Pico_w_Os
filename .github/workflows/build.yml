@@ -1,0 +1,26 @@
+name: Build MicroPython Firmware
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v3
+
+      - name: Build Custom Firmware
+        uses: mofid/micropython-build-action@v1.1
+        with:
+          board: PICO_W
+          # This tells the builder to freeze everything in your modules folder
+          modules_dir: modules/
+
+      - name: Upload UF2 Artifact
+        uses: actions/upload-artifact@v3
+        with:
+          name: Pico_os_w-Firmware
+          path: build/firmware.uf2
